@@ -5,7 +5,8 @@ built automatically from the latest upstream `dev` commit.
 
 Hex's official releases target Apple silicon. This repository keeps the small
 set of Intel patches needed to build and run on x86_64 Macs, then builds the
-app on a GitHub-hosted `macos-15-intel` runner.
+app on a GitHub-hosted `macos-26-intel` runner (macOS 26 SDK is required by
+the `apple-metal` crate).
 
 ## Download
 
@@ -36,7 +37,7 @@ be started manually from the Actions tab.
 3. Checks out upstream at that exact commit.
 4. Applies `scripts/apply-intel-patches.py`.
 5. Runs `cargo fetch --locked` and `HEX_RELEASE_UNSIGNED=1 HEX_LOCAL_BUILD=1 ./scripts/build-app.sh`
-   on `macos-15-intel`.
+   on `macos-26-intel`.
 6. Verifies the executable is `x86_64` and the bundle passes `codesign --verify`.
 7. Zips `Hex.app`, uploads it as a workflow artifact, and updates the rolling
    `intel-latest` release.
